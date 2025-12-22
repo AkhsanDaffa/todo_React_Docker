@@ -4,10 +4,11 @@ import './App.css' // Pastikan CSS bawaan tetap ada biar rapi
 function App() {
   const [todos, setTodos] = useState([])
   const [newTask, setNewTask] = useState('')
+  const API_URL = 'http://103.181.142.253:3100';
 
   // 1. Fetch data dari API saat load
   useEffect(() => {
-    fetch('http://localhost:3100/todos')
+    fetch(`${API_URL}/todos`)
       .then(res => {
         if (!res.ok) throw new Error("Gagal fetch data");
         return res.json();
@@ -33,7 +34,7 @@ function App() {
     if (!newTask) return;
 
     try {
-      const res = await fetch('http://localhost:3100/todos', {
+      const res = await fetch(`${API_URL}/todos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ task: newTask })
